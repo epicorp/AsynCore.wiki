@@ -154,4 +154,12 @@ public class MyClass {
    }
 }
 ```
+
+and we can now register our new persistent
+```java
+persistentRegistry.register(MyClass.class, new AnnotatedPersistent<>(() -> new MyClass(0), MyClass.class, 389129129L)); // we still have to have our old persistent
+// order matters, our new persistent **must** be registered *after* the old one, so that it is used instead
+persistentRegistry.register(MyClass.class, new AnnotatedPersistent<>(() -> new MyClass(0, 3f), MyClass.class, 489092091209L));
+```
+
 And that's about it, there are a few other things in YAJSLib, but AsynCore handles most of them for you
