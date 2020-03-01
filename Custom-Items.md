@@ -7,7 +7,7 @@ Unlike the Block API, all events for items are done via direct access and interf
 When an event is called, the ItemStack is grabbed from its transformer and is searched for the byte array NBT tag `asyncore.object_data`, then the object is deserialized and the event is invoked on the object after the event is passed, the object is reserialized, and saved in the nbt of the item stack in `asyncore.object_data`
 
 ```java
-public void MyItem implements CanInteractWith {
+public class MyItem implements CanInteractWith {
    @Override
    public void interact(PlayerInteractEvent event) {
       event.getPlayer().sendMessage("hi!");
